@@ -1,0 +1,1013 @@
+/* 1. UVOĐENJE INTER FONTA */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* --- OSNOVNI RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1146 50%, #000000 100%);
+    color: #242424; 
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+/* Pozadina Mreža */
+.network-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: #b3b2b8; /* Fallback */
+}
+
+/* --- HEADER --- */
+.header, 
+.header.scrolled {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    
+    /* Stakleni efekat */
+    background: linear-gradient(135deg, rgba(70, 70, 70, 0.5) 0%, rgba(36, 36, 36, 0.8) 100%) !important;
+    backdrop-filter: blur(5px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    transition: height 0.3s ease;
+}
+
+/* --- MENI LINKOVI --- */
+.nav-menu {
+    display: flex;
+    gap: 1.8rem;
+    align-items: center;
+}
+
+.nav-link {
+    color: #c7c7c7; 
+    text-decoration: none;
+    font-weight: 300;
+    transition: all 0.3s ease;
+    position: relative;
+    letter-spacing: -0.01em;
+    font-size: 0.8rem; 
+}
+
+.nav-link:hover {
+    color: #ffffff;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #b03a3a, #692525);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* --- HAMBURGER DUGME (DODATO - NEDOSTAJALO JE) --- */
+.hamburger {
+    display: none; /* Sakriveno na desktopu */
+    cursor: pointer;
+    z-index: 2000;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    transition: all 0.3s ease-in-out;
+    background-color: #242424; /* Tamna boja crtica */
+    border-radius: 2px;
+}
+
+/* --- LANGUAGE SELECTOR --- */
+.language-selector {
+    position: relative;
+}
+
+.current-lang {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(0, 0, 0, 0.05); 
+    border: 1px solid rgba(215, 215, 215, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    font-size: 0.7rem;
+    color: #c7c7c7; 
+}
+
+.current-lang:hover {
+    background: rgba(161, 90, 90, 0.166);
+    border-color: #d07777;
+}
+
+.flag {
+    width: 22px;
+    height: 17px;
+    border-radius: 1px;
+}
+
+.dropdown-arrow {
+    transition: transform 0.3s ease;
+    color: #242424; 
+}
+
+.language-selector.active .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* PADAJUĆI MENI (Popravljen Blur i Gradient) */
+.lang-dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    
+    /* GRADIENT + TRANSPARENTNOST */
+    background: linear-gradient(135deg, rgba(222, 222, 222, 0.6) 0%, rgba(176, 176, 176, 0.8) 100%) !important;
+    
+    /* FORSIRANJE BLURA */
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    
+    /* Ostalo */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    min-width: 180px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.language-selector.active .lang-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.lang-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    margin: 0.25rem;
+    font-size: 0.8rem;
+    color: #1e1e1e; /* Beli tekst jer je pozadina tamna/staklena */
+}
+
+.lang-option:hover {
+    background: rgba(255, 255, 255, 0.4);
+    color: #000000;
+}
+
+/* --- GLAVNI SADRŽAJ --- */
+.container {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 0rem 2rem;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    width: 100%;
+    /* Visina: ili fiksna ili min-height da pokrije ekran */
+    min-height: 80vh; /* Pokriva 80% visine ekrana */
+    display: flex;
+    align-items: center; /* Centrira sadržaj vertikalno */
+    justify-content: center; /* Centrira sadržaj horizontalno (opciono) */
+    
+    /* --- POZADINSKA SLIKA (Futuristička zgrada) --- */
+    /* Koristimo "sendvič": Tamni sloj preko + Slika ispod */
+    background: 
+        linear-gradient(
+            to bottom, 
+            rgba(18, 18, 18, 0.85),  /* Skoro crna na vrhu */
+            rgba(18, 18, 18, 0.6)    /* Malo svetlija ka dnu */
+        ),
+        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80');
+
+    background-size: cover; /* Slika pokriva sve, ne deformiše se */
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Parallax efekat! Slika stoji dok skroluješ */
+    
+    color: white; /* Da sav tekst unutra bude beo */
+    text-align: left; /* Ili center, kako voliš */
+    padding: 100px 20px; /* Unutrašnji razmak */
+}
+
+.hero-content {
+    max-width: 900px;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: clamp(2.25rem, 5vw, 4rem); 
+    font-weight: 900;
+    line-height: 1.1; 
+    margin-bottom: 1.5rem;
+    
+    /* Gradijent ostaje isti: Siva -> Bela -> Siva */
+    background: linear-gradient(
+        110deg, 
+        #cacaca 45%, 
+        #ffffff 50%, 
+        #a9a9a9 55%
+    );
+    
+    background-size: 200% auto;
+    
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* PROMENJENO: shine 3s -> shine 8s (mnogo sporije i finije) */
+    animation: fadeIn 0.5s ease-in, shine 8s linear infinite;
+    
+    white-space: normal;
+    overflow: visible;
+    letter-spacing: -0.03em;
+}
+
+/* Ovo ostaje isto, ali neka stoji za svaki slučaj */
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* --- OVO OBAVEZNO DODAJ ISPOD TOGA --- */
+/* (Ako već nemaš negde definisan 'shine') */
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    animation: fadeInUp 1s ease-out 0.5s both;
+    max-width: 600px; /* Ovo zadrži da redovi ne budu predugački */
+    
+    /* --- PROMENE --- */
+    margin-left: 0;      /* Ovo lepi element uz levu ivicu */
+    margin-right: auto;  /* Ovo popunjava prostor desno */
+    text-align: left;    /* Ovo poravnava slova ulevo */
+}
+
+.cta-button {
+    background: linear-gradient(135deg, #692525 0%, #b03a3a 100%);
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 1s ease-out 1s both;
+    letter-spacing: -0.01em;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.cta-button:hover::before { left: 100%; }
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 1.75rem; 
+    font-weight: 700;
+    text-align: left; 
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #1b1b1b 0%, #b0b0b0 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.025em;
+}
+
+/* Services Section */
+.services {
+    padding: 4rem 0;
+    position: relative;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 4rem;
+}
+
+.service-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(170, 170, 170, 0.05) 90%);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(213, 101, 101, 0.1) 0%, rgba(176, 58, 58, 0.1) 90%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.service-card:hover::before { opacity: 0.9; }
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(176, 58, 58, 0.3); 
+    box-shadow: 0 20px 60px rgba(176, 58, 58, 0.1); 
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, #692525 0%, #b03a3a 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: relative;
+    z-index: 2;
+}
+
+.service-title {
+    font-size: 1.15rem; 
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #242424;
+    position: relative;
+    z-index: 2;
+    letter-spacing: -0.01em;
+}
+
+.service-description {
+    font-size: 0.95rem; 
+    line-height: 1.7;
+    color: rgba(36, 36, 36, 0.8);
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.service-button {
+    background: linear-gradient(135deg, #692525 0%, #b03a3a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    text-decoration: none; /* Dodato da link ne bude podvučen */
+}
+
+.service-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(213, 101, 101, 0.3);
+    background: linear-gradient(135deg, #692525 0%, #b03a3a 100%);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* About Section */
+.about {
+    padding: 2rem 0;
+    background: rgba(255, 255, 255, 0.00);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-text { max-width: 600px; }
+
+.about-description {
+    font-size: 1.05rem; 
+    line-height: 1.8;
+    color: rgba(36, 36, 36, 0.8);
+    margin-bottom: 1.5rem;
+    text-align: justify;
+}
+
+.about-stats {
+    display: flex;
+    flex-direction: row; 
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.stat {
+    flex-basis: 33.33%; 
+    flex-grow: 1;
+    flex-shrink: 0;
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(170, 170, 170, 0.05) 90%);
+    backdrop-filter: blur(5px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1); 
+    transition: all 0.3s ease;
+}
+
+.stat:hover { transform: translateY(-5px); }
+
+.stat-number {
+    display: block;
+    font-size: 2.7rem; 
+    font-weight: 800;
+    background: linear-gradient(135deg, #d66b6b 0%, #b03a3a 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.stat-label {
+    font-size: 0.9rem; 
+    font-weight: 500;
+    color: rgba(36, 36, 36, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Contact Section */
+.contact {
+    padding: 2rem 0 3rem; 
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; 
+    gap: 4rem;
+    margin-top: 1.5rem;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; 
+    height: 100%;
+    justify-content: space-between; 
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.05) 80%);
+    backdrop-filter: blur(5px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #692525 0%, #b03a3a 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.contact-item h4 {
+    font-size: 1rem; 
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: #242424;
+}
+
+.contact-item p {
+    color: rgba(36, 36, 36, 0.7);
+    font-size: 0.85rem;
+}
+
+.contact-map {
+    height: 100%;
+    min-height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.contact-map iframe {
+    width: 100%;
+    height: 100%; 
+}
+
+.contact-form {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.05) 80%);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    height: 100%; 
+}
+
+.form-group { margin-bottom: 1.5rem; }
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.12); 
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: #242424; 
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(36, 36, 36, 0.8);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+
+.form-group textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.submit-button {
+    width: 100%;
+    background: linear-gradient(135deg, #692525 0%, #b03a3a 100%);
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: -0.01em;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(213, 101, 101, 0.3);
+}
+
+/* Footer */
+.footer {
+    /* IZMENA: Ovde menjamo boje. */
+    /* Sada ide: Crna -> Jaka Ljubičasta -> Jaka Plava -> Tamno siva */
+    background: linear-gradient(-45deg, #000000, #213a57, #1f305e, #111111);
+    
+    background-size: 400% 400%;
+    
+    /* Animacija (brzina 15 sekundi - možeš smanjiti na 10s ako želiš brže) */
+    animation: gradientBG 15s ease infinite;
+    
+    /* Senka na gore */
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem 0 1rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* Animacija ostaje ista */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2rem;
+}
+
+/* DESKTOP (OSNOVNI PRIKAZ) - SVE IDE LEVO */
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Ovo centrira levo */
+    text-align: left;        /* Ovo poravnava tekst levo */
+    color: #FFFFFF;
+}
+
+/* Logo na desktopu nema auto margine */
+.footer-brand .logo {
+    margin: 0 0 1rem 0; 
+    height: 45px;
+    width: auto;
+    display: block;
+}
+
+.footer-brand .brand-text { display: none; }
+
+.footer-brand p {
+    color: rgba(255, 255, 255, 0.6); 
+    margin-top: 0.5rem;
+    line-height: 1.6;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.footer-section h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+}
+
+.footer-section a {
+    display: block;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.footer-section a:hover { color: #00d4ff; }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.8rem;
+}
+
+/* --- ANIMACIJE --- */
+@keyframes typing { from { width: 0; } to { width: 100%; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- RESPONSIVE / MOBILNI (DODATO - NEDOSTAJALO JE) --- */
+@media (max-width: 1024px) {
+    .nav { padding: 1rem; }
+    .container { padding: 0 1.5rem; }
+    .about-content { grid-template-columns: 1fr; gap: 3rem; }
+    .about-stats { flex-direction: column; justify-content: center; }
+    .stat { flex-basis: auto; max-width: 300px; margin: 0 auto; }
+    .contact-content { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-map { min-height: 250px; }
+    .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+    /* Prikaz Hamburgera na telefonu */
+    .hamburger { display: block; }
+    
+    /* Animacija u X kad je otvoren */
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* Stilovi za mobilni meni (Slide-in) */
+    .nav-menu {
+        position: fixed;
+        left: -100%; /* Sakriven levo */
+        top: 0;
+        flex-direction: column;
+        background: #f0f0f0; /* Svetlija pozadina za mobilni meni */
+        width: 100%;
+        height: 100vh;
+        text-align: center;
+        transition: 0.3s;
+        padding-top: 100px;
+        z-index: 1500;
+        box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+    }
+
+    /* Klasa koja aktivira meni */
+    .nav-menu.active { left: 0; }
+
+    .nav-link {
+        font-size: 1.5rem;
+        margin: 1.5rem 0;
+        display: block;
+    }
+
+    /* Ostala prilagođavanja za telefon */
+    .nav { flex-direction: row; } /* Vraćamo row da logo i burger budu levo/desno */
+    .hero { padding-top: 120px; }
+    .hero-title { font-size: 2.7rem; }
+    .services-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .service-card { padding: 2rem; }
+    .contact-content { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-map iframe { height: 250px; }
+    .footer-links { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .container { padding: 0 1rem; }
+    .hero-title { font-size: 2.25rem; }
+    .hero-subtitle { font-size: 0.9rem; }
+    .section-title { font-size: 1.8rem; }
+    .service-card, .contact-form { padding: 1.5rem; }
+}
+
+/* Optimizations */
+.gpu-accelerated { transform: translateZ(0); will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .particle, .geometric-shape { animation: none; }
+}
+/* --- MOBILNI PRIKAZ (DODAJ OVO NA KRAJ CSS-a) --- */
+
+/* --- MOBILNI PRIKAZ (POPRAVLJENO: BELO STAKLO + TAMNI TEKST) --- */
+
+/* --- MOBILNI PRIKAZ (FINALNI BLUR FIX) --- */
+/* --- MOBILNI PRIKAZ (FROSTED GLASS FIX) --- */
+
+@media (max-width: 768px) {
+    
+    .hero-title {
+        /* 1. Smanjujemo font malo da ne bude prevelik i da reči lepo staju */
+        font-size: 2.3rem !important; 
+        
+        /* 2. OVO PRAVI ONAJ RAZMAK SA STRANE KOJI ŽELIŠ */
+        padding-left: 1.8rem;
+        padding-right: 1.8rem;
+        
+        /* Opciono: Smanji razmak između redova da naslov bude kompaktniji */
+        line-height: 1.2;
+    }
+    
+    /* Opciono: Možemo dodati razmak i podnaslovu da prati naslov */
+    .hero-subtitle {
+        padding-left: 1.3rem;
+        padding-right: 1.3rem;
+    }
+
+    /* 1. HAMBURGER DUGME */
+    .hamburger {
+        display: block;
+        z-index: 2000;
+    }
+
+    /* Kada je meni otvoren, crtice su CRNE */
+    .hamburger.active .bar {
+        background-color: #000000 !important;
+    }
+
+    /* Animacija hamburgera */
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* 2. MOBILNI MENI */
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        left: -100%; /* Sakriven */
+        width: 100%;
+        height: 100vh;
+        
+        /* --- PROMENA: --- */
+        /* Koristimo 60% belu boju. Ako blur ne radi, ovo će i dalje izgledati kao mlečno staklo. */
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.70) 10%, rgba(170, 170, 170, 0.90) 80%);
+    backdrop-filter: blur(5px);
+        
+        /* AGRESIVNI BLUR */
+        -webkit-backdrop-filter: blur(30px) !important; /* Safari / iOS */
+        backdrop-filter: blur(30px) !important;          /* Chrome / Android */
+        
+        /* Trik za aktivaciju GPU (pomaže da se blur prikaže) */
+        transform: translateZ(0);
+        will-change: backdrop-filter;
+        
+        /* Raspored */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.4s ease;
+        z-index: 1500;
+        padding-top: 60px;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    /* 3. LINKOVI - CRNI I DEBELI */
+    .nav-link {
+        font-size: 1.5rem;
+        margin: 1.5rem 0;
+        color: #202020 !important; /* Crni tekst */
+        font-weight: 700;
+        display: block;
+    }
+    
+    .nav-link:hover {
+        color: #b03a3a !important;
+    }
+
+    /* Reset margine za container na mobilnom */
+    .container { padding: 0 1.5rem; }
+    
+    /* Ostala prilagođavanja ostaju ista... */
+    .hero-title { font-size: 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .contact-content { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-content { grid-template-columns: 1fr; }
+     
+        /* POPRAVKA ZA KARTICE U SEKCIJI O NAMA */
+/* OVO IDE UNUTAR @media (max-width: 768px) */
+
+    .about-stats {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centrira sve elemente vertikalno */
+        width: 100%;
+        gap: 1.5rem;
+    }
+    .stat {
+        /* 1. TERAMO KARTICU DA BUDE ŠIROKA KOLIKO I EKRAN (minus padding kontejnera) */
+        width: 100% !important; 
+        max-width: 100% !important; /* Ukida ograničenje širine ako postoji */
+        
+        /* 2. CENTRIRANJE SADRŽAJA UNUTAR KARTICE */
+        text-align: center; 
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        
+        /* 3. RESETOVANJE MARGINA */
+        margin: 0 !important;
+        
+        /* Opciono: Visina */
+        padding: 2rem;
+            }
+/* --- CENTRIRANJE FUTERA NA MOBILNOM --- */
+    
+    .footer {
+        text-align: center;
+    }
+
+    .footer-content {
+        /* Osigurava da su kolone centrirane */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .footer-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centrira logo i tekst vertikalno */
+        width: 100%;
+    }
+
+    .footer-brand .logo {
+        margin: 0 auto 1rem auto; /* Ključno: Centrira sliku loga */
+    }
+
+    .footer-links {
+        width: 100%;
+        justify-items: center; /* Centrira grid elemente */
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .footer-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centrira linkove unutar kolone */
+        width: 100%;
+    }
+}

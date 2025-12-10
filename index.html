@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saniva - Inovativna rešenja za vaš biznis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Network Background -->
+    <canvas id="networkCanvas" class="network-background"></canvas>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <img src="saniva-logo.png" alt="Saniva - Build For Digitalization" class="logo">
+            </div>
+            <div class="hamburger">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+</div>
+           <div class="nav-menu">
+                <a href="#home" class="nav-link" data-key="nav.home">Početna</a>
+                <a href="#about" class="nav-link" data-key="nav.about">O nama</a>
+                <a href="#services" class="nav-link" data-key="nav.services">Usluge</a>
+                <a href="https://www.saniva.online/projekti.html" class="nav-link" data-key="nav.projects">Projekti</a>
+                <a href="#contact" class="nav-link" data-key="nav.contact">Kontakt</a>
+            </div>
+            <div class="language-selector">
+                <div class="current-lang">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAyNCAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjYiIGZpbGw9IiNEMTM2NEYiLz4KPHJlY3QgeT0iNiIgd2lkdGg9IjI0IiBoZWlnaHQ9IjYiIGZpbGw9IiMzMzU4QUQiLz4KPHJlY3QgeT0iMTIiIHdpZHRoPSIyNCIgaGVpZ2h0PSI2IiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="SR" class="flag">
+                    <span data-key="lang.sr">SR</span>
+                    <svg class="dropdown-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                        <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="lang-dropdown">
+                    <div class="lang-option" data-lang="sr">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAyNCAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjYiIGZpbGw9IiNEMTM2NEYiLz4KPHJlY3QgeT0iNiIgd2lkdGg9IjI0IiBoZWlnaHQ9IjYiIGZpbGw9IiMzMzU4QUQiLz4KPHJlY3QgeT0iMTIiIHdpZHRoPSIyNCIgaGVpZ2h0PSI2IiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="SR" class="flag">
+                        <span>Srpski</span>
+                    </div>
+                    <div class="lang-option" data-lang="en">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAyNCAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjE4IiBmaWxsPSIjMDEyMzY5Ii8+Cjxwb2x5Z29uIHBvaW50cz0iMCwwIDI0LDEzLjUgMjQsMTggMCw0LjUiIGZpbGw9IndoaXRlIi8+Cjxwb2x5Z29uIHBvaW50cz0iMjQsMCAwLDEzLjUgMCwxOCAyNCw0LjUiIGZpbGw9IndoaXRlIi8+Cjxwb2x5Z29uIHBvaW50cz0iMCwwIDI0LDEzLjUgMjQsMTUgMCwxLjUiIGZpbGw9IiNjZTExMjQiLz4KPHA0eWdvbiBwb2ludHM9IjI0LDAgMCwxMy41IDAsOSAyNCwwIiBmaWxsPSIjY2UxMTI0Ii8+CjxyZWN0IHg9IjEwIiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSIxOCIgZmlsbD0id2hpdGUiLz4KPHJlY3QgeD0iMCIgeT0iNyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjQiIGZpbGw9IndoaXRlIi8+CjxyZWN0IHg9IjExIiB5PSIwIiB3aWR0aD0iMiIgaGVpZ2h0PSIxOCIgZmlsbD0iI2NlMTEyNCIvPgo8cmVjdCB4PSIwIiB5PSI4IiB3aWR0aD0iMjQiIGhlaWdodD0iMiIgZmlsbD0iI2NlMTEyNCIvPgo8L3N2Zz4K" alt="EN" class="flag">
+                        <span>English</span>
+                    </div>
+                    <div class="lang-option" data-lang="de">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAyNCAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjYiIGZpbGw9ImJsYWNrIi8+CjxyZWN0IHk9IjYiIHdpZHRoPSIyNCIgaGVpZ2h0PSI2IiBmaWxsPSIjREQwMDJEIi8+CjxyZWN0IHk9IjEyIiB3aWR0aD0iMjQiIGhlaWdodD0iNiIgZmlsbD0iI0ZGQ0U2MSIvPgo8L3N2Zz4K" alt="DE" class="flag">
+                        <span>Deutsch</span>
+                    </div>
+                    <div class="lang-option" data-lang="ru">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAyNCAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjYiIGZpbGw9IndoaXRlIi8+CjxyZWN0IHk9IjYiIHdpZHRoPSIyNCIgaGVpZ2h0PSI2IiBmaWxsPSIjMDA1MkJGIi8+CjxyZWN0IHk9IjEyIiB3aWR0aD0iMjQiIGhlaWdodD0iNiIgZmlsbD0iI0VEMjkzOSIvPgo8L3N2Zz4K" alt="RU" class="flag">
+                        <span>Русский</span>
+                    </div>
+                    <div class="lang-option" data-lang="it">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAyNCAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgiIGhlaWdodD0iMTgiIGZpbGw9IiMwMDk5NDYiLz4KPHJlY3QgeD0iOCIgd2lkdGg9IjgiIGhlaWdodD0iMTgiIGZpbGw9IndoaXRlIi8+CjxyZWN0IHg9IjE2IiB3aWR0aD0iOCIgaGVpZ2h0PSIxOCIgZmlsbD0iI0NEMjEyQSIvPgo8L3N2Zz4K" alt="IT" class="flag">
+                        <span>Italiano</span>
+                    </div>
+                    <div class="lang-option" data-lang="es">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAyNCAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjQuNSIgZmlsbD0iI0FBMTUxQiIvPgo8cmVjdCB5PSI0LjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSI5IiBmaWxsPSIjRkZBQjAwIi8+CjxyZWN0IHk9IjEzLjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSI0LjUiIGZpbGw9IiNBQTE1MUIiLz4KPC9zdmc+Cg==" alt="ES" class="flag">
+                        <span>Español</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title" data-key="hero.title">Inovativna rešenja za vaš biznis</h1>
+                <p class="hero-subtitle" data-key="hero.subtitle">Vodimo vaš biznis u digitalnu budućnost sa naprednim tehnologijama i kreativnim pristupom</p>
+                <button class="cta-button" onclick="scrollToServices()" data-key="hero.cta">Saznajte više</button>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+<section id="services" class="services">
+            <div class="container">
+                <h2 class="section-title" data-key="services.title">Naše usluge</h2>
+                <div class="services-grid">
+                    
+                    <div class="service-card" data-service="development">
+                        <div class="service-icon">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                                <path d="M15 20L25 30L15 40" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M30 40H45" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                <rect x="5" y="5" width="50" height="50" rx="8" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title" data-key="services.development.title">Razvoj</h3>
+                        <p class="service-description" data-key="services.development.description">Kreiramo napredne web i mobilne aplikacije korišćenjem najnovijih tehnologija i najboljih praksi u industriji.</p>
+                        
+                        <a href="https://www.gosoftware.rs" target="_blank" class="service-button" data-key="services.development.button">Saznajte više</a>
+                    </div>
+
+                    <div class="service-card" data-service="realestate">
+                        <div class="service-icon">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                                <path d="M10 30L30 10L50 30V50C50 52.2091 48.2091 54 46 54H14C11.7909 54 10 52.2091 10 50V30Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M22 54V34C22 32.8954 22.8954 32 24 32H36C37.1046 32 38 32.8954 38 34V54" stroke="currentColor" stroke-width="2"/>
+                                <path d="M25 25H35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title" data-key="services.realestate.title">Nekretnine</h3>
+                        <p class="service-description" data-key="services.realestate.description">Pružamo ekspertske usluge u oblasti nekretnina, od kupovine i prodaje do investicionog savetovanja.</p>
+                        
+                        <a href="https://www.elitas-buildings.rs" target="_blank" class="service-button" data-key="services.realestate.button">Saznajte više</a>
+                    </div>
+
+                    <div class="service-card" data-service="restaurants">
+                        <div class="service-icon">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 48H55" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10 48C10 25.9 18 18 30 18C42 18 50 25.9 50 48" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M30 18V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="30" cy="9" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M40 28C43 30 45 35 45 40" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+                        </svg>
+                        </div>
+                        <h3 class="service-title" data-key="services.restaurants.title">Restorani</h3>
+                        <p class="service-description" data-key="services.restaurants.description">Upravljamo restoranskim lancima sa fokusom na kvalitet, inovaciju i nezaboravno iskustvo gostiju.</p>
+                        
+                        <a href="https://www.aroma-caffe.rs" target="_blank" class="service-button" data-key="services.restaurants.button">Saznajte više</a>
+                    </div>
+
+                   <div class="service-card" data-service="transport">
+                        <div class="service-icon">
+                            <svg width="60" height="60" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                                <path id="bus" d="M28,31.36h-3c-.2,0-.36-.16-.36-.36v-3.64H7.36v3.64c0,.2-.16.36-.36.36h-3c-.2,0-.36-.16-.36-.36v-4h.11c-.67-.42-1.11-1.16-1.11-2V3c0-1.3,1.06-2.36,2.36-2.36h22c1.3,0,2.36,1.06,2.36,2.36v22c0,.84-.44,1.58-1.11,2h.11v4c0,.2-.16.36-.36.36ZM25.36,30.64h2.28v-3.37c-.2.06-.42.09-.64.09h-1.64v3.28h0ZM4.36,30.64h2.28v-3.28h-1.64c-.22,0-.44-.03-.64-.09v3.37ZM3.36,16.36v8.64c0,.9.74,1.64,1.64,1.64h22c.9,0,1.64-.74,1.64-1.64v-8.64H3.36ZM3.36,15.64h25.28V4.36H3.36v11.28ZM3.36,3.64h25.28v-.64c0-.9-.74-1.64-1.64-1.64H5c-.9,0-1.64.74-1.64,1.64v.64ZM25,24.36c-1.3,0-2.36-1.06-2.36-2.36s1.06-2.36,2.36-2.36,2.36,1.06,2.36,2.36-1.06,2.36-2.36,2.36ZM25,20.36c-.9,0-1.64.74-1.64,1.64s.74,1.64,1.64,1.64,1.64-.74,1.64-1.64-.74-1.64-1.64-1.64ZM7,24.36c-1.3,0-2.36-1.06-2.36-2.36s1.06-2.36,2.36-2.36,2.36,1.06,2.36,2.36-1.06,2.36-2.36,2.36ZM7,20.36c-.9,0-1.64.74-1.64,1.64s.74,1.64,1.64,1.64,1.64-.74,1.64-1.64-.74-1.64-1.64-1.64ZM21,23.36h-10v-.72h10v.72ZM21,21.36h-10v-.72h10v.72ZM21.69,13.64l-4-6.93.62-.36,4,6.93-.62.36ZM31.36,11h-.72v-6h.72v6h0ZM1.36,11h-.72v-6h.72v6ZM22.69,10.91l-2-3.46.62-.36,2,3.46-.62.36Z" fill="currentColor" stroke="currentColor" stroke-width="0.5"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title" data-key="services.transport.title">Transport</h3>
+                        <p class="service-description" data-key="services.transport.description">Pružamo pouzdane usluge prevoza putnika sa fokusom na sigurnost, udobnost i tačnost u domaćem i međunarodnom saobraćaju.</p>
+                        
+                        <a href="https://www.litas.rs" target="_blank" class="service-button" data-key="services.transport.button">Saznajte više</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+<section id="about" class="about">
+            <div class="container">
+                
+                <h2 class="section-title" data-key="about.title">O nama</h2>
+
+                <div class="about-content">
+                    <div class="about-text">
+                        <p class="about-description" data-key="about.description">
+                            Saniva je inovativna kompanija koja kombinuje tehnološku ekspertizu sa poslovnim uvidom.
+                            Naš multidisciplinarni pristup omogućava nam da pružimo sveobuhvatna rešenja kroz četiri ključne oblasti:
+                            razvoj softvera, izgradnja nekretnine, ugostiteljstvo i transport
+                        </p>
+                        <p class="about-description" data-key="about.description2">
+                            Sa godinama iskustva i strašću za inovacije, gradimo dugoročne partnerske odnose sa našim klijentima
+                            i pomažemo im da ostvare svoje ciljeve u digitalno povezanom svetu.
+                        </p>
+                    </div>
+                    
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label" data-key="about.projects">Projekata</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label" data-key="about.clients">Klijenata</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label" data-key="about.years">Godina iskustva</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2 class="section-title" data-key="contact.title">Kontaktirajte nas</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 6C22 4.9 21.1 4 20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6ZM20 6L12 11L4 6H20ZM20 18H4V8L12 13L20 8V18Z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 data-key="contact.email.title">Email</h4>
+                                <p>office@saniva.online</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6.62 10.79C8.06 13.62 10.38 15.94 13.21 17.38L15.41 15.18C15.69 14.9 16.08 14.82 16.43 14.93C17.55 15.3 18.75 15.5 20 15.5C20.55 15.5 21 15.95 21 16.5V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 data-key="contact.phone.title">Telefon</h4>
+                                <p>+381 (63) 8194942</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9S10.62 6.5 12 6.5S14.5 7.62 14.5 9S13.38 11.5 12 11.5Z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 data-key="contact.location.title">Lokacija</h4>
+                                <p data-key="contact.location.address">Beograd, Srbija</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2ZM18 20H6V4H13V9H18V20Z" fill="currentColor"/>
+                                    <path d="M8 12H16V14H8V12ZM8 16H13V18H8V16Z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 data-key="contact.company.matični">Matični broj: 21446947</h4>
+                                <p data-key="contact.company.pib">PIB: 111237611</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-map">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2854.123456789!2d21.1833333!3d44.6333333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4750614b8b8b8b8b%3A0x8b8b8b8b8b8b8b8b!2sSvetosavska%2024%2C%20Po%C5%BEarevac%2012000%2C%20Serbia!5e0!3m2!1sen!2srs!4v1234567890123!5m2!1sen!2srs"
+                            width="100%"
+                            height="400"
+                            style="border:0;border-radius:12px;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div class="contact-form">
+                        <form>
+                            <div class="form-group">
+                                <input type="text" placeholder="Vaše ime" data-placeholder="contact.form.name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" placeholder="Email adresa" data-placeholder="contact.form.email" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea placeholder="Vaša poruka" data-placeholder="contact.form.message" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-button" data-key="contact.form.submit">Pošaljite poruku</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+<footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="saniva-logo.png" alt="Saniva" style="height: 80px; margin-bottom: 15px; filter: brightness(0) invert(1);">
+                    <p data-key="footer.description">Inovativna rešenja za moderan svet</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4 data-key="footer.services">Usluge</h4>
+                        
+                        <a href="https://www.gosoftware.rs" target="_blank" data-key="services.development.title">Razvoj</a>
+                        <a href="https://www.elitas-buildings.rs" target="_blank" data-key="services.realestate.title">Nekretnine</a>
+                        <a href="https://www.aroma-caffe.rs" target="_blank" data-key="services.restaurants.title">Restorani</a>
+                        <a href="https://www.litas.rs" target="_blank" data-key="services.transport.title">Transport</a>
+                    </div>
+
+                    <div class="footer-section">
+                        <h4 data-key="footer.company">Kompanija</h4>
+                        <a href="#about" data-key="nav.about">O nama</a>
+                        <a href="#contact" data-key="nav.contact">Kontakt</a>
+                        
+                        </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-key="footer.copyright">© 2024 Saniva. Sva prava zadržana.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
